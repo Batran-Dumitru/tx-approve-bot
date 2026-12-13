@@ -1,0 +1,27 @@
+{
+  "name": "tx-approve-bot",
+  "version": "1.0.0",
+  "description": "A 1Claw Intents agent whose testnet payments over a threshold wait for a human tap on a Telegram inline button",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "setup": "tsx --env-file=.env scripts/setup.ts",
+    "pay": "tsx --env-file=.env src/pay.ts",
+    "bot": "tsx --env-file=.env src/bot.ts",
+    "simulate-tap": "tsx --env-file=.env src/simulate-tap.ts",
+    "smoke": "ONECLAW_SMOKE=1 tsx --env-file=.env --test test/smoke.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@1claw/sdk": "^0.63.21"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

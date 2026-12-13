@@ -1,0 +1,7 @@
+.env*
+!.env.example
+node_modules/
+.1claw/
+.claude/
+CLAUDE.md
+AGENTS.md
