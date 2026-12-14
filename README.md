@@ -4,6 +4,15 @@ An AI agent may spend testnet ETH, but anything over 0.0001 ETH waits for a huma
 
 ![demo](docs/demo.gif)
 
+## Why I built this
+
+_Build log #07._
+
+- **Goal:** Let an agent pay testnet ETH on its own, but hold anything over 0.0001 ETH until I tap Approve in Telegram.
+- **Snag:** The approval setting on the agent needs a password step-up, and sign-only calls skip the gate.
+- **Fix:** A consensus policy on the __agent-keys vault. A payment over the threshold comes back 202 and waits; my tap approves and executes it. Over the 0.001 ETH cap, 1Claw answers 403. The bot only submits, never sign-only.
+- **What I learned:** Find out which calls your approval gate actually covers before you trust it.
+
 ## How 1Claw is used
 
 | Feature | File | Endpoint |
